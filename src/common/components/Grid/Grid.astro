@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Properties as CSSProperties } from "csstype";
+
+type GridOptions = {
+    templateRows: CSSProperties["gridTemplateRows"];
+    templateColumns: CSSProperties["gridTemplateColumns"];
+    gap: CSSProperties["gap"];
+};
+
+type Props = HTMLAttributes<"div"> & {
+    options?: Partial<GridOptions>;
+};
+
+const { options = {}, ...props } = Astro.props;
+---
+
+<div
+    class="grid-container"
+    style={`grid-template-rows: ${options["templateRows"]}`}
+    {...props}
+>
+    <slot />
+</div>
+
+<style>
+    .grid-container {
+        display: grid;
+    }
+</style>
